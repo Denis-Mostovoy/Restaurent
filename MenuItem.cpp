@@ -39,7 +39,7 @@ int MenuItem::getTotalItems() {
     return totalItems;
 }
 
-// 6. Унарний оператор (зменшення ціни)
+// 6. Унарний оператор (префіксний --)
 MenuItem& MenuItem::operator--() {
     this->price -= 10.0;
     if (this->price < 0) this->price = 0;

@@ -7,8 +7,7 @@ add_executable(Restaurent main.cpp
         MenuItem.cpp
         Order.cpp
         RestaurantTable.cpp
-        Restaurant.cpp
         MenuItem.h
         Order.h
-        Restaurant.h
+        RestaurantTable.h
 )

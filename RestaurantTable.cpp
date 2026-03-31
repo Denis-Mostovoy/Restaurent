@@ -1,24 +1,18 @@
-#ifndef RESTAURANTTABLE_H
-#define RESTAURANTTABLE_H
-
+#include "RestaurantTable.h"
 #include <iostream>
 
-class RestaurantTable {
-private:
-    int tableNumber;
-    int capacity;
-    bool isOccupied;
+RestaurantTable::RestaurantTable(int number, int cap) : tableNumber(number), capacity(cap), isOccupied(false) {
+    std::cout << "[Table] #" << tableNumber << " створено на " << capacity << " місць\n";
+}
 
-public:
-    // Параметр за замовчуванням вказується ТІЛЬКИ в хедері
-    RestaurantTable(int number, int cap = 2);
+RestaurantTable::RestaurantTable() : RestaurantTable(0, 4) { // Делегування (VIP стіл)
+}
 
-    // Конструктор без параметрів (VIP стіл)
-    RestaurantTable();
+RestaurantTable::~RestaurantTable() {
+    std::cout << "[Table] #" << tableNumber << " видалено\n";
+}
 
-    ~RestaurantTable();
-
-    void bookTable();
-};
-
-#endif
+void RestaurantTable::bookTable() {
+    isOccupied = true;
+    std::cout << "Стіл #" << tableNumber << " тепер зайнятий.\n";
+}

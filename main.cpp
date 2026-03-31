@@ -1,31 +1,36 @@
 #include <iostream>
 #include "MenuItem.h"
 #include "Order.h"
+#include "RestaurantTable.h"
+
+#include <windows.h> // Додай цей інклюд зверху
 
 int main() {
-    // 5. Перевірка static
-    std::cout << "Items at start: " << MenuItem::getTotalItems() << "\n";
+    SetConsoleOutputCP(CP_UTF8); // Встановлює UTF-8 для консолі
+    // Лаб 3: Static
+    std::cout << "Start items: " << MenuItem::getTotalItems() << "\n";
 
-    MenuItem burger("Cheeseburger", 120.0, "Food");
+    // Лаб 2: Constructors
+    MenuItem pizza("Margherita", 250.0, "Pizza");
 
-    // 1. Копіювання
-    MenuItem burgerCopy = burger;
+    // Лаб 3: Copy Constructor
+    MenuItem pizzaCopy = pizza;
 
-    // 4. Const об'єкт
+    // Лаб 3: Const Object
     const MenuItem water("Water", 25.0, "Drinks");
-    water.displayInfo(); // Працює, бо метод const
+    water.displayInfo();
 
-    // 6. Унарний оператор
-    --burger; // Знижка 10 грн
+    // Лаб 3: Unary Operator (--)
+    --pizza;
 
-    // 7. Оператор <<
-    std::cout << "Modified burger: " << burger << "\n";
+    // Лаб 3: Stream Operator (<<)
+    std::cout << "Current item: " << pizza << "\n";
 
-    // 6. Бінарний оператор (Order + double tip)
+    // Лаб 3: Binary Operator (+)
     Order myOrder(101, "Ready", 500.0);
     Order finalOrder = myOrder + 50.0; // Додали чайові
 
-    std::cout << "Total items created: " << MenuItem::getTotalItems() << "\n";
+    std::cout << "End items count: " << MenuItem::getTotalItems() << "\n";
 
     return 0;
 }
