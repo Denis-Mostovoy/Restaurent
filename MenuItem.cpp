@@ -1,15 +1,16 @@
 #include "MenuItem.h"
 
 MenuItem::MenuItem(int id, std::string name, double price)
-    : BaseEntity(id, name), price(price) {
-    std::cout << "[MenuItem] Створено страву: " << this->name << "\n";
+    : BaseEntity(id, name), price(price) {}
+
+void MenuItem::getDescription() const {
+    std::cout << "Страва: " << name << " | Ціна: " << price << " грн\n";
 }
 
-std::ostream& operator<<(std::ostream& os, const MenuItem& item) {
-    os << "Item ID: " << item.id << " | Name: " << item.name << " | Price: " << item.price << " UAH";
-    return os;
+void MenuItem::process() const {
+    std::cout << "Готуємо страву на кухні...\n";
 }
 
 MenuItem::~MenuItem() {
-    std::cout << "[MenuItem] Деструктор MenuItem для: " << name << "\n";
+    std::cout << "[MenuItem] Видалено страву\n";
 }

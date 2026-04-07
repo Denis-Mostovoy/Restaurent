@@ -3,8 +3,9 @@
 
 #include <string>
 #include <iostream>
+#include "IPrintable.h"
 
-class BaseEntity {
+class BaseEntity : public IPrintable { // Реалізуємо інтерфейс
 protected:
     int id;
     std::string name;
@@ -12,14 +13,17 @@ protected:
 public:
     BaseEntity(int id, std::string name);
 
-    // Віртуальний деструктор (обов'язково для наслідування)
+    // Віртуальний деструктор (пункт №4)
     virtual ~BaseEntity();
 
-    // Конструктор копіювання (вимога лаби)
-    BaseEntity(const BaseEntity& other);
+    // Віртуальні функції (пункт №2)
+    virtual void getDescription() const;
+    virtual void process() const;
 
-    // Оператор присвоєння (вимога лаби)
-    BaseEntity& operator=(const BaseEntity& other);
+    // Реалізація чисто віртуальної функції інтерфейсу (пункт №7)
+    void printTechnicalInfo() const override {
+        std::cout << "[Tech Info] Entity ID: " << id << "\n";
+    }
 };
 
 #endif

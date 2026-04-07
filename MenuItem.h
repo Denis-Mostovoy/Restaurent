@@ -10,8 +10,9 @@ protected:
 public:
     MenuItem(int id, std::string name, double price);
 
-    // Перевантаження оператора виводу (з лаби №3)
-    friend std::ostream& operator<<(std::ostream& os, const MenuItem& item);
+    // Перевизначення (Override) - пункт №3
+    void getDescription() const override;
+    void process() const override;
 
     virtual ~MenuItem();
 };
