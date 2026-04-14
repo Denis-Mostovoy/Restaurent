@@ -5,22 +5,22 @@
 #include <iostream>
 #include "IPrintable.h"
 
-class BaseEntity : public IPrintable { // Реалізуємо інтерфейс
+class BaseEntity : public IPrintable {
 protected:
     int id;
     std::string name;
 
 public:
     BaseEntity(int id, std::string name);
-
-    // Віртуальний деструктор (пункт №4)
     virtual ~BaseEntity();
 
-    // Віртуальні функції (пункт №2)
+    // Геттери для роботи з файлами та пошуку
+    int getId() const { return id; }
+    std::string getName() const { return name; }
+
     virtual void getDescription() const;
     virtual void process() const;
 
-    // Реалізація чисто віртуальної функції інтерфейсу (пункт №7)
     void printTechnicalInfo() const override {
         std::cout << "[Tech Info] Entity ID: " << id << "\n";
     }

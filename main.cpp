@@ -1,45 +1,77 @@
 #include <iostream>
-#include <vector>
-#include "Drink.h"
+#include <limits>
+#include "RestaurantManager.h"
 
-// Функція для демонстрації поліморфізму через посилання (пункт №6)
-void showDescription(const BaseEntity& entity) {
-    entity.getDescription(); // Викличе метод того класу, чий об'єкт передано
+void showUserMenu(RestaurantManager& manager) {
+    int choice;
+    do {
+        std::cout << "\n--- МЕНЮ КОРИСТУВАЧА ---\n";
+        std::cout << "1. Переглянути меню\n2. Зробити замовлення\n0. Вихід\nВаш вибір: ";
+
+        if (!(std::cin >> choice)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            continue;
+        }
+
+        try {
+            if (choice == 1) manager.displayMenu();
+            else if (choice == 2) {
+                int id;
+                std::cout << "Введіть ID страви: ";
+                std::cin >> id;
+                manager.makeOrder(id);
+            }
+        } catch (const std::exception& e) {
+            std::cerr << "Помилка: " << e.what() << std::endl;
+        }
+    } while (choice != 0);
+}
+
+void showAdminMenu(RestaurantManager& manager) {
+    std::string pass;
+    std::cout << "Введіть пароль: ";
+    std::cin >> pass;
+
+    if (pass != "admin123") { // Пункт №3 завдання
+        std::cout << "Невірний пароль!\n";
+        return;
+    }
+
+    int choice;
+    do {
+        std::cout << "\n--- МЕНЮ АДМІНІСТРАТОРА ---\n";
+        std::cout << "1. Додати страву\n2. Переглянути історію\n0. Вихід\nВаш вибір: ";
+        std::cin >> choice;
+
+        try {
+            if (choice == 1) {
+                int id; double price; std::string name;
+                std::cout << "ID: "; std::cin >> id;
+                std::cout << "Назва: "; std::cin >> name;
+                std::cout << "Ціна: "; std::cin >> price;
+                manager.addItem(std::make_shared<MenuItem>(id, name, price));
+            } else if (choice == 2) manager.showHistory();
+        } catch (const std::exception& e) {
+            std::cerr << "Виникла помилка: " << e.what() << std::endl;
+        }
+    } while (choice != 0);
 }
 
 int main() {
     system("chcp 65001");
-    std::cout << "========== ЛАБОРАТОРНА №5: ПОЛІМОРФІЗМ ==========\n\n";
+    RestaurantManager manager;
 
-    // 1. Створюємо об'єкти
-    MenuItem pizza(101, "Carbonara", 180.0);
-    Drink wine(202, "Merlot", 450.0, 0.75);
+    int role;
+    while (true) {
+        std::cout << "\n=== RESTAURANT SYSTEM (LAB 6) ===\n";
+        std::cout << "1. Увійти як Користувач\n2. Увійти як Адміністратор\n0. Вихід\nВибір: ";
+        if (!(std::cin >> role)) break;
+        if (role == 0) break;
 
-    std::cout << "--- 1. Динамічний поліморфізм через вказівник (пункт №3) ---\n";
-    BaseEntity* ptr = &wine;
-    ptr->getDescription(); // Викличе метод Drink, хоча вказівник BaseEntity
-    ptr->process();
-    std::cout << "\n";
+        if (role == 1) showUserMenu(manager);
+        else if (role == 2) showAdminMenu(manager);
+    }
 
-    std::cout << "--- 2. Динамічний поліморфізм через посилання (пункт №6) ---\n";
-    showDescription(pizza);
-    showDescription(wine);
-    std::cout << "\n";
-
-    std::cout << "--- 3. Використання інтерфейсу IPrintable (пункт №8) ---\n";
-    IPrintable* interfacePtr = &pizza;
-    interfacePtr->printTechnicalInfo();
-    std::cout << "\n";
-
-    std::cout << "--- 4. Статична прив'язка (пояснення) ---\n";
-    /*
-       Статична прив'язка відбулася б, якби методи getDescription()
-       НЕ БУЛИ віртуальними. Тоді ptr->getDescription() завжди
-       викликав би метод BaseEntity, ігноруючи реальний тип об'єкта.
-    */
-    std::cout << "Методи позначені virtual, тому ми уникаємо статичної прив'язки.\n\n";
-
-    std::cout << "--- 5. Очищення (Virtual Destructors в дії) ---\n";
-    // Тут деструктори спрацюють автоматично при виході з області видимості
     return 0;
 }
