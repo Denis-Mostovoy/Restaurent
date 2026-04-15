@@ -33,7 +33,7 @@ void showAdminMenu(RestaurantManager& manager) {
     std::cout << "Введіть пароль: ";
     std::cin >> pass;
 
-    if (pass != "admin123") { // Пункт №3 завдання
+    if (pass != "12345") {
         std::cout << "Невірний пароль!\n";
         return;
     }
@@ -41,8 +41,13 @@ void showAdminMenu(RestaurantManager& manager) {
     int choice;
     do {
         std::cout << "\n--- МЕНЮ АДМІНІСТРАТОРА ---\n";
-        std::cout << "1. Додати страву\n2. Переглянути історію\n0. Вихід\nВаш вибір: ";
-        std::cin >> choice;
+        std::cout << "1. Додати страву\n2. Переглянути історію\n3. Видалити страву\n0. Вихід\nВаш вибір: ";
+
+        if (!(std::cin >> choice)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            continue;
+        }
 
         try {
             if (choice == 1) {
@@ -52,8 +57,14 @@ void showAdminMenu(RestaurantManager& manager) {
                 std::cout << "Ціна: "; std::cin >> price;
                 manager.addItem(std::make_shared<MenuItem>(id, name, price));
             } else if (choice == 2) manager.showHistory();
+            else if (choice == 3) { // Логіка видалення
+                int id;
+                std::cout << "Введіть ID страви для видалення: ";
+                std::cin >> id;
+                manager.removeItem(id);
+            }
         } catch (const std::exception& e) {
-            std::cerr << "Виникла помилка: " << e.what() << std::endl;
+            std::cerr << "Помилка: " << e.what() << std::endl;
         }
     } while (choice != 0);
 }

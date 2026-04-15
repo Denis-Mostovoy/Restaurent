@@ -4,6 +4,7 @@
 #include <vector>
 #include <memory>
 #include <string>
+#include <algorithm> // Для std::erase_if
 #include "MenuItem.h"
 
 class RestaurantManager {
@@ -18,6 +19,7 @@ private:
 public:
     RestaurantManager();
     void addItem(std::shared_ptr<MenuItem> item);
+    void removeItem(int id); // Новий метод
     void displayMenu() const;
     void makeOrder(int id);
     void showHistory() const;
